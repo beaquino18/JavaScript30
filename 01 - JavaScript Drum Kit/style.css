@@ -33,7 +33,10 @@ body,html {
 }
 
 .playing {
-  transform: scale(1.1);
+  /* transform - let's you change element's size, position or rotation
+  this case, scale(1.1) means make it 110% of its original size (1.0 = normal size,
+  1.1 = 10% bigger */
+  transform: scale(1.5); 
   border-color: #ffc600;
   box-shadow: 0 0 1rem #ffc600;
 }

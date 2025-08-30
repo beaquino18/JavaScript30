@@ -48,6 +48,15 @@
     </div>
   </div>
 
+  <!-- data-key is a custom HTML attribute. It's a way to store extra information
+  directly on HTML elements. In these HTML file, we could see that there's a:
+    <div data-key="65" class="key">
+    <audio data-key="65" src="sounds/clap.wav"></audio>
+  the data-key="65" stores the number 65 on both the visual key AND the audio element
+  creating a connection between them - they both belong to the same keyboard key
+  -->
+  <!-- `data-` prefix is a custom attribute which we can create data-anything attributes
+  to store information -->
   <audio data-key="65" src="sounds/clap.wav"></audio>
   <audio data-key="83" src="sounds/hihat.wav"></audio>
   <audio data-key="68" src="sounds/kick.wav"></audio>
@@ -59,6 +68,41 @@
   <audio data-key="76" src="sounds/tink.wav"></audio>
 
 <script>
+  // e parameter contains the event object which is automatically passed to event listener functions
+  //  and contains all information about what just happened
+  window.addEventListener('keydown', function(e) {
+    // console.log(e.keyCode);
+    // e.keyCode is the number that represents which key was pressed. i.e. A key = 65
+    const audio = document.querySelector(`audio[data-key="${e.keyCode}"]`);
+    const key = document.querySelector(`.key[data-key="${e.keyCode}"]`);
+    console.log(audio)
+    console.log(key)
+    if(!audio) return; //stop the function from running all together
+    // rewind to the start. Without resetting to 0, rapid key presses would be ignored because
+    //  the audio is still "busy" playing from before
+    audio.currentTime = 0; 
+    audio.play();
+    // classList is a JS property that gives you easy access to manage CSS classes on HTML elements
+    //  It's like a toolbox for adding, removing and checking CSS classes
+    key.classList.add('playing');
+  });
+
+  function removeTransition(e) {
+    // Next line says only remove the class when the transform transition finishes
+    if (e.propertyName !== 'transform') return;
+    console.log(e.propertyName)
+    // `this` refers to the element that the event listener is attached to. So `this` is the specific .key
+    // element that just finished its transition
+    this.classList.remove('playing');
+  }
+
+  const keys = document.querySelectorAll('.key');
+  // transitioned is a special browser event that fires automatically when a CSS transition finishes animating
+  // we have .key class in CSS with transition: all .07s ease which means when .playing class is added, the
+  // browser animates the changes over 0.07 sec. And when the animation completes, the browser fires a transitionend event
+  keys.forEach(key => key.addEventListener('transitionend', removeTransition));
+
+
 
 </script>
 
